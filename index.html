@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentOS – AI-IoT Operating System for Dental Clinics</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:    #00C9C8;
+    --teal-dim:#007E7E;
+    --navy:    #0A1628;
+    --navy2:   #0F2040;
+    --navy3:   #152952;
+    --white:   #F4F8FF;
+    --muted:   #8CA0BE;
+    --alert:   #FF6B6B;
+    --warn:    #FFBE45;
+    --green:   #3DFFA0;
+    --card-bg: rgba(15,32,64,0.85);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,22,40,0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0,201,200,0.12);
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--teal); letter-spacing: -0.5px; }
+  .nav-tag { font-size: 0.72rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 80px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,201,200,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,201,200,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: -120px; right: -80px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,201,200,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,201,200,0.1);
+    border: 1px solid rgba(0,201,200,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.75rem; letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 32px; width: fit-content;
+  }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.6)} }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--teal); font-style: normal; }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 520px; margin-bottom: 48px; font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex; gap: 48px; flex-wrap: wrap;
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-n { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: var(--teal); line-height: 1; }
+  .stat-l { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 4px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 80px; position: relative; }
+  .section-label {
+    font-size: 0.7rem; color: var(--teal); letter-spacing: 2.5px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; letter-spacing: -1px;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-body { color: var(--muted); max-width: 540px; font-size: 1rem; }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--navy2); }
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .prob-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(0,201,200,0.1);
+    border-radius: 16px; padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .prob-card:hover { border-color: rgba(0,201,200,0.4); transform: translateY(-4px); }
+  .prob-icon { font-size: 1.6rem; margin-bottom: 16px; }
+  .prob-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+  .prob-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── INSIGHT ── */
+  .insight-compare {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-top: 56px;
+  }
+  .compare-box {
+    border-radius: 16px; padding: 40px;
+    border: 1px solid;
+  }
+  .compare-box.before {
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .compare-box.after {
+    background: rgba(0,201,200,0.06);
+    border-color: rgba(0,201,200,0.25);
+  }
+  .compare-label {
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px; font-weight: 600;
+  }
+  .compare-box.before .compare-label { color: var(--muted); }
+  .compare-box.after .compare-label { color: var(--teal); }
+  .compare-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+  .compare-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+  .compare-box .question { font-size: 1rem; font-style: italic; color: var(--white); margin-top: 16px; }
+  .compare-box.after .question { color: var(--teal); }
+
+  /* ── SOLUTION ── */
+  .solution { background: var(--navy2); }
+  .solution-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 60px; position: relative; }
+  .solution-steps::before {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+  .step {
+    text-align: center; padding: 0 20px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    border: 2px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700;
+    color: var(--teal); background: var(--navy2);
+    margin-bottom: 20px; position: relative; z-index: 1;
+    box-shadow: 0 0 24px rgba(0,201,200,0.2);
+  }
+  .step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+  .step p { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── ARCHITECTURE ── */
+  .arch-flow {
+    display: flex; align-items: center; gap: 0;
+    margin-top: 56px; overflow-x: auto; padding-bottom: 16px;
+  }
+  .arch-node {
+    background: var(--card-bg);
+    border: 1px solid rgba(0,201,200,0.15);
+    border-radius: 12px; padding: 24px 20px;
+    min-width: 150px; text-align: center;
+    flex-shrink: 0;
+  }
+  .arch-node .a-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .arch-node h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+  .arch-node p { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .arch-arrow {
+    color: var(--teal); font-size: 1.4rem; padding: 0 8px;
+    flex-shrink: 0; opacity: 0.6;
+  }
+  .arch-insight {
+    margin-top: 32px; background: rgba(0,201,200,0.06);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px; font-size: 0.9rem; color: var(--white);
+    font-style: italic;
+  }
+
+  /* ── MODULES ── */
+  .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; margin-top: 56px; }
+  .module-card {
+    border-radius: 16px; padding: 28px 32px;
+    background: var(--card-bg);
+    border: 1px solid rgba(0,201,200,0.1);
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .module-card:hover { border-color: rgba(0,201,200,0.35); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .module-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .module-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+  .module-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── DASHBOARD ── */
+  .dashboard-section { background: var(--navy2); }
+  .live-dashboard {
+    background: #060E1C;
+    border: 1px solid rgba(0,201,200,0.2);
+    border-radius: 20px; overflow: hidden;
+    margin-top: 56px;
+  }
+  .dash-topbar {
+    background: rgba(0,201,200,0.06);
+    border-bottom: 1px solid rgba(0,201,200,0.1);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--teal); }
+  .live-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.68rem; color: var(--green); letter-spacing: 1.5px;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+
+  .dash-body { padding: 28px 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  @media(max-width:900px){ .dash-body{ grid-template-columns:1fr; } }
+
+  .chairs-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+  .chair {
+    border-radius: 10px; padding: 10px 6px;
+    text-align: center; border: 1px solid;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.5px;
+  }
+  .chair-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 700; display: block; margin-bottom: 2px; }
+
+  .chair.ready   { background: rgba(61,255,160,0.08);  border-color: rgba(61,255,160,0.3);  color: var(--green); }
+  .chair.busy    { background: rgba(0,201,200,0.08);   border-color: rgba(0,201,200,0.3);   color: var(--teal); }
+  .chair.delay   { background: rgba(255,190,69,0.08);  border-color: rgba(255,190,69,0.3);  color: var(--warn); }
+  .chair.alert   { background: rgba(255,107,107,0.1);  border-color: rgba(255,107,107,0.3); color: var(--alert); }
+  .chair.prep    { background: rgba(140,160,190,0.08); border-color: rgba(140,160,190,0.25);color: var(--muted); }
+
+  .dash-widget { background: rgba(255,255,255,0.02); border-radius: 12px; padding: 18px; }
+  .widget-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 12px; }
+  .widget-alert { font-size: 0.8rem; color: var(--alert); margin-bottom: 6px; }
+  .widget-ok    { font-size: 0.8rem; color: var(--green); }
+  .widget-warn  { font-size: 0.8rem; color: var(--warn); }
+
+  .ai-chat-box { border-top: 1px solid rgba(0,201,200,0.1); padding: 20px 24px; }
+  .chat-q { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+  .chat-a { font-size: 0.82rem; color: var(--white); line-height: 1.5; }
+  .chat-a strong { color: var(--teal); }
+
+  /* ── PRIVACY ── */
+  .privacy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; margin-top: 56px; }
+  .privacy-card {
+    border-radius: 16px; padding: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+  }
+  .privacy-card .p-icon { font-size: 1.5rem; margin-bottom: 14px; }
+  .privacy-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; font-weight: 600; margin-bottom: 8px; }
+  .privacy-card p { font-size: 0.8rem; color: var(--muted); }
+  .risk-note { margin-top: 32px; padding: 18px 24px; border-radius: 12px; background: rgba(255,190,69,0.06); border: 1px solid rgba(255,190,69,0.2); font-size: 0.82rem; color: var(--muted); }
+
+  /* ── BUSINESS ── */
+  .biz-section { background: var(--navy2); }
+  .biz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
+  .biz-item { padding: 32px; border-radius: 16px; background: var(--card-bg); border: 1px solid rgba(0,201,200,0.1); }
+  .biz-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .biz-item p { font-size: 0.9rem; color: var(--white); }
+  .biz-quote { grid-column: 1/-1; background: rgba(0,201,200,0.05); border: 1px solid rgba(0,201,200,0.2); border-radius: 16px; padding: 36px; text-align: center; }
+  .biz-quote p { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 500; color: var(--white); font-style: italic; }
+
+  /* ── ROADMAP ── */
+  .roadmap-list { margin-top: 56px; display: flex; flex-direction: column; gap: 0; }
+  .road-item {
+    display: flex; gap: 32px; align-items: flex-start;
+    padding: 32px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .road-item.visible { opacity: 1; transform: translateX(0); }
+  .road-phase {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--teal);
+    min-width: 80px; padding-top: 2px;
+  }
+  .road-content h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+  .road-content p { font-size: 0.85rem; color: var(--muted); }
+  .road-connector { width: 2px; background: linear-gradient(var(--teal), rgba(0,201,200,0.1)); min-width: 2px; align-self: stretch; margin: 0 39px; display: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 80px 80px 60px;
+    border-top: 1px solid rgba(0,201,200,0.1);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; letter-spacing: -2px; color: var(--teal); margin-bottom: 12px; }
+  .footer-tagline { font-size: 1rem; color: var(--muted); margin-bottom: 32px; }
+  .footer-tags { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .tag { background: rgba(0,201,200,0.08); border: 1px solid rgba(0,201,200,0.2); border-radius: 100px; padding: 6px 16px; font-size: 0.75rem; color: var(--teal); }
+  .footer-credit { margin-top: 48px; font-size: 0.78rem; color: var(--muted); }
+  .footer-credit strong { color: var(--white); }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width: 768px) {
+    nav { padding: 14px 24px; }
+    .hero, section, footer { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 100px; }
+    .insight-compare, .biz-grid, .solution-steps { grid-template-columns: 1fr; }
+    .arch-flow { flex-direction: column; align-items: stretch; }
+    .arch-arrow { transform: rotate(90deg); text-align: center; }
+    .dash-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DentOS</div>
+  <div class="nav-tag">AI + IoT + Dental Operations</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow"><span></span>Now in concept phase</div>
+  <h1>The <em>OS</em><br>for your<br>dental clinic.</h1>
+  <p class="hero-sub">Real-time operational intelligence powered by AI and IoT — from chair status to inventory, all in one living digital twin.</p>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-n">10</span><span class="stat-l">Chairs monitored</span></div>
+    <div class="stat-item"><span class="stat-n">45+</span><span class="stat-l">Patients per day</span></div>
+    <div class="stat-item"><span class="stat-n">5</span><span class="stat-l">AI modules</span></div>
+    <div class="stat-item"><span class="stat-n">0</span><span class="stat-l">Manual room checks</span></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-label reveal">The Problem</div>
+  <h2 class="section-title reveal">Dental clinics are documented.<br>Not intelligent.</h2>
+  <p class="section-body reveal">Records exist. But room readiness, sterilization flow, and inventory are still checked by walking around.</p>
+  <div class="problem-grid">
+    <div class="prob-card reveal">
+      <div class="prob-icon">🧩</div>
+      <h3>Fragmented workflow</h3>
+      <p>Patient records exist, but room readiness, chair status, and sterilization flow are checked manually.</p>
+    </div>
+    <div class="prob-card reveal">
+      <div class="prob-icon">🌫️</div>
+      <h3>Invisible bottlenecks</h3>
+      <p>Delays are noticed only after they've already affected patients, dentists, and assistants.</p>
+    </div>
+    <div class="prob-card reveal">
+      <div class="prob-icon">🚶</div>
+      <h3>Manual coordination</h3>
+      <p>Assistants walk between rooms to check what the system should already know automatically.</p>
+    </div>
+    <div class="prob-card reveal">
+      <div class="prob-icon">🔮</div>
+      <h3>No predictive layer</h3>
+      <p>Most clinic software records what happened. DentOS predicts what is about to happen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section>
+  <div class="section-label reveal">The Insight</div>
+  <h2 class="section-title reveal">Diagnosis AI is everywhere.<br>Operations AI is not.</h2>
+  <p class="section-body reveal">Current dental AI focuses on the patient's mouth. DentOS focuses on the clinic around the patient.</p>
+  <div class="insight-compare">
+    <div class="compare-box before reveal">
+      <div class="compare-label">Traditional Software</div>
+      <h3>Appointments, billing, patient files, treatment notes.</h3>
+      <p>Stores what happened after the fact.</p>
+      <p>Requires manual checking and coordination.</p>
+      <p class="question">"What is in the record?"</p>
+    </div>
+    <div class="compare-box after reveal">
+      <div class="compare-label">DentOS</div>
+      <h3>Sensors, digital twin, AI predictions, live recommendations.</h3>
+      <p>Understands clinic state in real time.</p>
+      <p>Predicts what happens next before it disrupts flow.</p>
+      <p class="question">"What is happening right now — and what comes next?"</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="section-label reveal">The Solution</div>
+  <h2 class="section-title reveal">Four layers. One intelligent clinic.</h2>
+  <p class="section-body reveal">DentOS is an AI-IoT operational intelligence layer that makes the clinic aware of itself.</p>
+  <div class="solution-steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h3>Sense</h3>
+      <p>IoT sensors capture chair occupancy, room movement, instrument trays, waiting area, and materials.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <h3>Understand</h3>
+      <p>A digital twin transforms sensor streams into a live model of every room, chair, and resource.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <h3>Predict</h3>
+      <p>ML detects bottlenecks, forecasts inventory shortages, and estimates chair turnover delays.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <h3>Recommend</h3>
+      <p>An AI assistant explains what is happening and suggests next best actions in plain language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section>
+  <div class="section-label reveal">System Architecture</div>
+  <h2 class="section-title reveal">Edge to intelligence pipeline.</h2>
+  <div class="arch-flow reveal">
+    <div class="arch-node">
+      <div class="a-icon">📡</div>
+      <h4>Edge Sensors</h4>
+      <p>Occupancy, motion, RFID, load cells, people counting</p>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">
+      <div class="a-icon">🔗</div>
+      <h4>IoT Gateway</h4>
+      <p>MQTT, local cache, rule checks, offline mode</p>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">
+      <div class="a-icon">☁️</div>
+      <h4>Cloud Platform</h4>
+      <p>Database, analytics, model training, API integration</p>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">
+      <div class="a-icon">🧠</div>
+      <h4>AI Layer</h4>
+      <p>Predictions, anomaly detection, recommendations</p>
+    </div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">
+      <div class="a-icon">📊</div>
+      <h4>Dashboard</h4>
+      <p>Live clinic twin, alerts, reports, operational score</p>
+    </div>
+  </div>
+  <div class="arch-insight reveal">
+    The innovation is not one sensor — it's the integration of multiple weak signals into one intelligent clinic operating model.
+  </div>
+</section>
+
+<!-- MODULES -->
+<section style="background: var(--navy2)">
+  <div class="section-label reveal">AI Intelligence Modules</div>
+  <h2 class="section-title reveal">Five systems. One coherent brain.</h2>
+  <div class="modules-grid">
+    <div class="module-card reveal">
+      <div class="module-icon">⚙️</div>
+      <div><h3>Workflow Intelligence</h3><p>Detects slow chair turnover, room congestion, and assistant workload pressure before they cascade.</p></div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-icon">📦</div>
+      <div><h3>Inventory Intelligence</h3><p>Forecasts material shortages before they interrupt a treatment mid-procedure.</p></div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-icon">🔧</div>
+      <div><h3>Sterilization Intelligence</h3><p>Tracks instrument trays and flags incomplete or delayed sterilization cycles in real time.</p></div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-icon">🕐</div>
+      <div><h3>Patient Flow Prediction</h3><p>Estimates waiting time and identifies upcoming bottlenecks before the front desk feels the pressure.</p></div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-icon">💬</div>
+      <div><h3>AI Operations Assistant</h3><p>Explains the reason behind delays in plain language and suggests the next best action for staff.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard-section">
+  <div class="section-label reveal">Digital Twin Dashboard</div>
+  <h2 class="section-title reveal">The clinic — live.</h2>
+  <p class="section-body reveal">Every chair, tray, and resource visible in one operational map. No walking required.</p>
+
+  <div class="live-dashboard reveal">
+    <div class="dash-topbar">
+      <div class="dash-title">DentOS Live Clinic View</div>
+      <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+    </div>
+    <div class="dash-body">
+      <!-- Chairs -->
+      <div>
+        <div class="widget-label">Chair Status</div>
+        <div class="chairs-grid">
+          <div class="chair ready"><span class="chair-num">1</span>Ready</div>
+          <div class="chair busy"><span class="chair-num">2</span>Busy</div>
+          <div class="chair delay"><span class="chair-num">3</span>Delay</div>
+          <div class="chair ready"><span class="chair-num">4</span>Ready</div>
+          <div class="chair alert"><span class="chair-num">5</span>Alert</div>
+          <div class="chair busy"><span class="chair-num">6</span>Busy</div>
+          <div class="chair ready"><span class="chair-num">7</span>Ready</div>
+          <div class="chair prep"><span class="chair-num">8</span>Prep</div>
+          <div class="chair ready"><span class="chair-num">9</span>Ready</div>
+          <div class="chair busy"><span class="chair-num">10</span>Busy</div>
+        </div>
+      </div>
+      <!-- Alerts -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="dash-widget">
+          <div class="widget-label">Sterilization</div>
+          <div class="widget-alert">⚠ Tray 7 — delayed</div>
+          <div class="widget-ok">✓ Implant kit — ready</div>
+        </div>
+        <div class="dash-widget">
+          <div class="widget-label">Inventory</div>
+          <div class="widget-warn">↓ Composite A2 below threshold</div>
+          <div class="widget-ok">✓ Anesthetic stock — OK</div>
+        </div>
+      </div>
+      <!-- AI alert -->
+      <div class="dash-widget" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="widget-label">AI Prediction</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--alert);margin-bottom:6px;">+12 min</div>
+        <div style="font-size:0.78rem;color:var(--muted);">Predicted delay on Chair 5</div>
+      </div>
+    </div>
+    <div class="ai-chat-box">
+      <div class="chat-q">👤 Why are waiting times increasing today?</div>
+      <div class="chat-a">🤖 <strong>Chair 5 is delayed</strong> and sterilization turnover is slower than normal. Reassigning the next patient to Chair 7 would recover approximately 10 minutes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section>
+  <div class="section-label reveal">Privacy by Design</div>
+  <h2 class="section-title reveal">Healthcare innovation must<br>protect patients first.</h2>
+  <div class="privacy-grid">
+    <div class="privacy-card reveal">
+      <div class="p-icon">🚫</div>
+      <h3>No diagnosis inside DentOS</h3>
+      <p>DentOS processes operational metadata only — not clinical decisions or patient health data.</p>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="p-icon">📷</div>
+      <h3>No default cameras</h3>
+      <p>The core architecture avoids cameras to reduce patient privacy risk from the ground up.</p>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="p-icon">🏷️</div>
+      <h3>Anonymized identifiers</h3>
+      <p>RFID tray IDs and sensor streams are separated from patient health records.</p>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="p-icon">🔒</div>
+      <h3>Secure architecture</h3>
+      <p>TLS encryption, role-based access, local cache, and strictly limited permissions.</p>
+    </div>
+  </div>
+  <div class="risk-note reveal">⚠ Worst-case risk: unauthorized visibility into clinic operations. Mitigation: data minimization, encryption, access control, and full separation from patient records.</div>
+</section>
+
+<!-- BUSINESS -->
+<section class="biz-section">
+  <div class="section-label reveal">Why It Can Become a Startup</div>
+  <h2 class="section-title reveal">DentOS is not a feature.<br>It's an intelligence layer.</h2>
+  <div class="biz-grid">
+    <div class="biz-item reveal">
+      <h3>Target Users</h3>
+      <p>Private dental clinics, dental chains, university clinics, DSOs</p>
+    </div>
+    <div class="biz-item reveal">
+      <h3>Business Model</h3>
+      <p>SaaS subscription per clinic + optional analytics modules</p>
+    </div>
+    <div class="biz-item reveal">
+      <h3>Core Value</h3>
+      <p>Less waiting time, better chair utilization, fewer workflow interruptions</p>
+    </div>
+    <div class="biz-item reveal">
+      <h3>Competitive Edge</h3>
+      <p>Dental-specific AI-IoT digital twin — not generic clinic software</p>
+    </div>
+    <div class="biz-quote reveal">
+      <p>"The future dental clinic will not only store patient records. It will understand its own workflow."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section>
+  <div class="section-label reveal">Roadmap</div>
+  <h2 class="section-title reveal">From sensors to intelligence.</h2>
+  <div class="roadmap-list">
+    <div class="road-item">
+      <div class="road-phase">Phase 1</div>
+      <div class="road-content">
+        <h3>IoT Workflow Sensing</h3>
+        <p>Chair status, waiting area, room readiness — physical clinic state made digital.</p>
+      </div>
+    </div>
+    <div class="road-item">
+      <div class="road-phase">Phase 2</div>
+      <div class="road-content">
+        <h3>Digital Twin Dashboard</h3>
+        <p>Live clinic map and operational status visible to managers and staff in real time.</p>
+      </div>
+    </div>
+    <div class="road-item">
+      <div class="road-phase">Phase 3</div>
+      <div class="road-content">
+        <h3>Predictive Analytics</h3>
+        <p>Delay prediction, inventory forecasting, and bottleneck detection before they surface.</p>
+      </div>
+    </div>
+    <div class="road-item">
+      <div class="road-phase">Phase 4</div>
+      <div class="road-content">
+        <h3>AI Operations Assistant</h3>
+        <p>Natural-language explanations and recommendations — the clinic speaks for itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DentOS</div>
+  <div class="footer-tagline">Designing the intelligence layer for the next generation of dental clinics.</div>
+  <div class="footer-tags">
+    <span class="tag">AI</span>
+    <span class="tag">IoT</span>
+    <span class="tag">Digital Twin</span>
+    <span class="tag">Dental Operations</span>
+    <span class="tag">SaaS</span>
+  </div>
+  <div class="footer-credit">Concept by <strong>Fatemeh Astaraki</strong> · Witty Dentist AI · Future Dentist & AI Innovator</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .road-item').forEach(el => observer.observe(el));
+
+  // Staggered delays for grids
+  document.querySelectorAll('.problem-grid .prob-card, .modules-grid .module-card, .privacy-grid .privacy-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+  document.querySelectorAll('.road-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.15}s`;
+  });
+</script>
+</body>
+</html>
